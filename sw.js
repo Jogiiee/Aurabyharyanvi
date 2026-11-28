@@ -1,30 +1,27 @@
-const CACHE_NAME = 'aurabyharyanvi-v1.0.0';
+const CACHE_NAME = 'aurabyharyanvi-v2.0.0';
 const CORE_ASSETS = [
-  './',
-  './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
 ];
 
+// Install immediately without waiting for old tabs to close
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(CORE_ASSETS).catch(() => {});
-    })
-  );
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+  );
 });
 
+// Delete ALL old caches automatically and take control of every open page immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
         keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -32,18 +29,19 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
+  // Never intercept or cache audio/media streams or external APIs
   if (
     event.request.destination === 'audio' ||
-    url.hostname.includes('itunes.apple.com') ||
-    url.hostname.includes('somafm.com') ||
-    url.hostname.includes('soundhelix.com')
+    event.request.destination === 'video' ||
+    url.origin !== self.location.origin
   ) {
     return;
   }
 
-  if (url.origin === self.location.origin) {
+  // Always fetch fresh index.html / navigation requests from network (bypass HTTP cache)
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
-      fetch(event.request)
+      fetch(new Request(event.request, { cache: 'no-store' }))
         .then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();
@@ -53,5 +51,19 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
     );
+    return;
   }
+
+  // Network-first for static assets (manifest, icons)
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
+  );
 });
