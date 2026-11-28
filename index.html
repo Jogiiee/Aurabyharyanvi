@@ -156,7 +156,7 @@
     <section class="glass rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center gap-3">
         <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
-          <span>🎵</span> Zero Ads • Unlimited Streaming
+          <span>🎵</span> Zero Ads • Real Audio + Live Sync
         </span>
         <span class="text-emerald-200/50">|</span>
         <span id="syncStatusText" class="text-emerald-100/80">Auto-Sync Ready • Top 100 × 5 Languages Loaded</span>
@@ -184,7 +184,7 @@
               Haryanvi, Bollywood, Punjabi, Rajasthani &amp; Hollywood
             </h1>
             <p class="text-sm text-emerald-100/75 leading-relaxed">
-              Stream Top 100 monthly charts for every language, weekly &amp; monthly artist playlists, live-rated daily new releases, and 24/7 commercial-free streams with automatic self-healing audio recovery.
+              Stream Top 100 monthly charts for every language, weekly &amp; monthly artist playlists, live-rated daily new releases, and real audio tracks with automatic self-healing recovery.
             </p>
           </div>
           <div class="mt-5 flex flex-wrap items-center gap-2.5">
@@ -213,7 +213,7 @@
           </div>
           <canvas id="spectrumCanvas" width="420" height="130" class="w-full h-32 rounded-2xl bg-black/45 border border-emerald-500/15 my-3"></canvas>
           <div class="flex items-center justify-between text-[11px] text-emerald-200/70">
-            <span id="engineBadge">Web Audio + Stream Fallback Active</span>
+            <span id="engineBadge">MP3 + iTunes Live Audio Active</span>
             <span id="healingCountBadge" class="text-emerald-300 font-semibold">0 auto-heals</span>
           </div>
         </div>
@@ -568,13 +568,14 @@
       Hollywood: { emoji: '🌎', color: 'from-indigo-600/25 to-emerald-950/40', tagline: 'Global Pop, Synth & Billboard Hits' }
     };
 
+    // Real MP3 tracks so songs sound varied and genuine instead of a single oscillator tone
     const SAMPLE_STREAMS = [
-      'https://ice1.somafm.com/groovesalad-128-mp3',
-      'https://ice1.somafm.com/beatblender-128-mp3',
-      'https://ice1.somafm.com/lush-128-mp3',
-      'https://ice1.somafm.com/poptron-128-mp3',
-      'https://ice1.somafm.com/folkfwd-128-mp3',
-      'https://ice1.somafm.com/suburbsofgoa-128-mp3'
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3'
     ];
 
     const ARTISTS_DATA = [
@@ -781,8 +782,8 @@
       selectedArtistId: ARTISTS_DATA[0].id,
       searchQuery: '',
       shuffle: false,
-      repeatMode: 'off', // 'off' | 'all' | 'one'
-      vizMode: 'bars', // 'bars' | 'wave'
+      repeatMode: 'off',
+      vizMode: 'bars',
       favorites: safeLoadJson('abh_favorites', ['top100-haryanvi-1', 'rel-1', 'top100-bollywood-1']),
       recent: safeLoadJson('abh_recent', []),
       customTracks: safeLoadJson('abh_custom_tracks', []),
@@ -845,7 +846,7 @@
       if (repaired > 0) {
         selfHealLog(`Diagnostic repaired ${repaired} missing track asset(s).`);
       } else {
-        selfHealLog('Diagnostic complete: All charts, covers & audio streams healthy.');
+        selfHealLog('Diagnostic complete: All charts, covers & MP3 streams healthy.');
       }
       renderAll();
     }
@@ -858,7 +859,25 @@
       document.getElementById('healthModal').classList.add('hidden');
     }
 
-    // Web Audio API Synthesizer Fallback (guarantees smooth playback even if external stream fails)
+    // Fetch real audio preview from iTunes Search API when available
+    async function resolveLiveTrackAudio(track) {
+      if (track.liveResolvedUrl) return track.liveResolvedUrl;
+      try {
+        const q = encodeURIComponent(`${track.title} ${track.artist}`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&limit=1`);
+        if (res.ok) {
+          const data = await res.json();
+          const preview = data?.results?.[0]?.previewUrl;
+          if (preview) {
+            track.liveResolvedUrl = preview;
+            return preview;
+          }
+        }
+      } catch (_) {}
+      return track.streamUrl || SAMPLE_STREAMS[0];
+    }
+
+    // Melodic fallback only used if all external audio URLs fail to play
     let audioCtx = null;
     let synthTimer = null;
     let synthActive = false;
@@ -872,6 +891,7 @@
     let currentTrack = null;
     let queue = [];
     let queueIndex = -1;
+    let playToken = 0;
 
     function ensureAudioContext() {
       if (!audioCtx) {
@@ -902,7 +922,12 @@
       document.getElementById('playerSynthBadge').classList.remove('hidden');
       ensureAudioContext();
 
-      const scaleFreqs = [220, 261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+      const chords = [
+        [261.63, 329.63, 392.0],
+        [293.66, 349.23, 440.0],
+        [220.0, 261.63, 329.63],
+        [196.0, 246.94, 392.0]
+      ];
       let step = 0;
 
       synthTimer = setInterval(() => {
@@ -916,14 +941,15 @@
 
         if (audioCtx && !synthMuted && synthVolume > 0) {
           try {
+            const chord = chords[(step + (track.title.length % 4)) % chords.length];
+            const noteFreq = chord[step % chord.length];
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            const noteFreq = scaleFreqs[(step + (track.title.length % 5)) % scaleFreqs.length];
-            osc.type = step % 4 === 0 ? 'triangle' : 'sine';
+            osc.type = step % 2 === 0 ? 'triangle' : 'sine';
             osc.frequency.setValueAtTime(noteFreq, audioCtx.currentTime);
-            const peak = Math.min(0.06, synthVolume * 0.06);
+            const peak = Math.min(0.05, synthVolume * 0.05);
             gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(peak, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(peak, audioCtx.currentTime + 0.05);
             gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.32);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
@@ -935,10 +961,11 @@
       }, 350);
     }
 
-    function playTrack(trackId, newQueueIds = null) {
+    async function playTrack(trackId, newQueueIds = null) {
       const track = ALL_TRACKS_MAP.get(trackId);
       if (!track) return;
 
+      const token = ++playToken;
       if (Array.isArray(newQueueIds) && newQueueIds.length > 0) {
         queue = [...newQueueIds];
         queueIndex = Math.max(0, queue.indexOf(trackId));
@@ -961,21 +988,32 @@
       renderRecentAndFavorites();
       updateQueueLabel();
 
-      if (track.streamUrl) {
-        audioEl.src = track.streamUrl;
-        audioEl.volume = synthMuted ? 0 : synthVolume;
-        audioEl.play().catch(() => {
-          selfHealLog(`Stream fallback engaged smoothly for "${track.title}"`);
-          startSynthFallback(track);
-        });
-      } else {
+      const chosenUrl = await resolveLiveTrackAudio(track);
+      if (token !== playToken) return;
+
+      audioEl.src = chosenUrl;
+      audioEl.volume = synthMuted ? 0 : synthVolume;
+      try {
+        await audioEl.play();
+      } catch (_) {
+        if (token !== playToken) return;
+        // Try fallback MP3 track before synth
+        const backupUrl = SAMPLE_STREAMS[(track.title.length + queueIndex) % SAMPLE_STREAMS.length];
+        if (backupUrl && backupUrl !== chosenUrl) {
+          audioEl.src = backupUrl;
+          try {
+            await audioEl.play();
+            return;
+          } catch (_) {}
+        }
+        selfHealLog(`Audio fallback engaged for "${track.title}"`);
         startSynthFallback(track);
       }
     }
 
     audioEl.addEventListener('error', () => {
       if (!currentTrack || synthActive) return;
-      selfHealLog(`Auto-healed stream error on "${currentTrack.title}" via harmonic engine`);
+      selfHealLog(`Stream interrupted on "${currentTrack.title}" — switching to fallback audio`);
       startSynthFallback(currentTrack);
     });
 
@@ -1038,8 +1076,6 @@
       }
       if (queueIndex + 1 < queue.length) {
         playTrack(queue[queueIndex + 1]);
-      } else if (state.repeatMode === 'all') {
-        playTrack(queue[0]);
       } else {
         playTrack(queue[0]);
       }
@@ -1136,7 +1172,6 @@
       }
     }
 
-    // Favorites & Playlists
     function toggleFavorite(trackId) {
       if (!trackId) return;
       if (state.favorites.includes(trackId)) {
@@ -1190,7 +1225,6 @@
       }
     }
 
-    // Daily New Releases & Live Ratings
     function getReleaseAverage(rel) {
       const custom = state.ratings[rel.id];
       const sum = rel.ratingSum + (custom || 0);
@@ -1264,7 +1298,6 @@
       }).join('');
     }
 
-    // Top 100 Monthly
     function playLanguageTop100(lang) {
       state.top100Lang = lang;
       const list = TOP_100_BY_LANG[lang] || [];
@@ -1337,7 +1370,6 @@
       }).join('');
     }
 
-    // Weekly & Monthly Artist Playlists
     function setArtistPeriod(period) {
       state.artistPeriod = period;
       document.getElementById('periodWeeklyBtn').className = period === 'weekly'
@@ -1421,7 +1453,6 @@
       `;
     }
 
-    // Recent, Favorites & Custom Playlists
     function renderRecentAndFavorites() {
       const recentIds = state.recent.filter(id => ALL_TRACKS_MAP.has(id));
       const favIds = state.favorites.filter(id => ALL_TRACKS_MAP.has(id));
@@ -1477,7 +1508,6 @@
       }).join('');
     }
 
-    // Language Cards on Home
     function renderLanguageCards() {
       const grid = document.getElementById('languageCardsGrid');
       if (!grid) return;
@@ -1494,7 +1524,6 @@
       }).join('');
     }
 
-    // Surprise / Non-Stop Mix
     function playSurpriseMix() {
       const mix = [];
       LANGUAGES.forEach(lang => {
@@ -1505,7 +1534,6 @@
       if (mix.length) playTrack(mix[0], mix);
     }
 
-    // Auto-Sync New Releases
     function syncNewReleases(showToast = false) {
       const icon = document.getElementById('syncIcon');
       const status = document.getElementById('syncStatusText');
@@ -1520,7 +1548,6 @@
       }, 450);
     }
 
-    // Tabs & Search
     function switchTab(tabName) {
       state.activeTab = tabName;
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
@@ -1550,7 +1577,6 @@
       renderTop100Table();
     }
 
-    // Add Custom Stream / File Modal
     function openAddStreamModal() {
       document.getElementById('addStreamModal').classList.remove('hidden');
     }
@@ -1590,7 +1616,6 @@
       }
     }
 
-    // PWA Install Prompt
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1606,7 +1631,6 @@
       document.getElementById('installAppBtn').classList.add('hidden');
     }
 
-    // Store Config Downloads
     function downloadJsonFile(filename, obj) {
       const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -1643,7 +1667,6 @@
       });
     }
 
-    // Spectrum Canvas Visualizer
     function toggleVizMode() {
       state.vizMode = state.vizMode === 'bars' ? 'wave' : 'bars';
       document.getElementById('vizModeLabel').textContent = state.vizMode === 'bars' ? 'Bars' : 'Wave';
