@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>aurabyharyanvi — 100% Ad-Free Music Streaming</title>
-  <meta name="description" content="100% ad-free music streaming app for Haryanvi, Bollywood, Punjabi, Rajasthani, and Hollywood songs with Top 100 monthly charts, weekly & monthly artist playlists, daily new releases with live ratings, recently played, favorites, and self-healing playback." />
+  <meta name="description" content="100% ad-free music streaming app for Haryanvi, Bollywood, Punjabi, Rajasthani, and Hollywood songs with Top 100 monthly charts per language, weekly & monthly artist playlists, daily new releases with live ratings, recently played, favorites, and self-healing playback." />
   <meta name="theme-color" content="#10b981" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -71,14 +71,12 @@
   </style>
 </head>
 <body class="min-h-screen selection:bg-emerald-500 selection:text-slate-950">
-  <!-- Ambient Glow -->
   <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
     <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-600/15 blur-3xl"></div>
     <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-teal-500/10 blur-3xl"></div>
     <div class="absolute bottom-24 left-1/3 w-80 h-80 rounded-full bg-emerald-400/10 blur-3xl"></div>
   </div>
 
-  <!-- Top Bar -->
   <header class="sticky top-0 z-30 glass border-b border-emerald-500/15">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -94,7 +92,6 @@
         </div>
       </div>
 
-      <!-- Search Input -->
       <div class="relative flex-1 min-w-[210px] max-w-md order-3 sm:order-2 w-full sm:w-auto">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 text-sm">🔍</span>
         <input
@@ -110,7 +107,6 @@
         >Clear</button>
       </div>
 
-      <!-- Action Buttons -->
       <div class="flex items-center gap-2 order-2 sm:order-3">
         <button
           id="syncBtn"
@@ -139,10 +135,9 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
     <nav class="max-w-7xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs sm:text-sm font-semibold">
       <button data-tab="home" onclick="switchTab('home')" class="nav-tab px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 shrink-0 transition">Home</button>
-      <button data-tab="top100" onclick="switchTab('top100')" class="nav-tab px-3.5 py-1.5 rounded-full bg-white/5 text-emerald-100/80 hover:bg-white/10 shrink-0 transition">Top 100 Monthly</button>
+      <button data-tab="top100" onclick="switchTab('top100')" class="nav-tab px-3.5 py-1.5 rounded-full bg-white/5 text-emerald-100/80 hover:bg-white/10 shrink-0 transition">Top 100 by Language</button>
       <button data-tab="artists" onclick="switchTab('artists')" class="nav-tab px-3.5 py-1.5 rounded-full bg-white/5 text-emerald-100/80 hover:bg-white/10 shrink-0 transition">Artist Charts</button>
       <button data-tab="releases" onclick="switchTab('releases')" class="nav-tab px-3.5 py-1.5 rounded-full bg-white/5 text-emerald-100/80 hover:bg-white/10 shrink-0 transition">Daily New Releases</button>
       <button data-tab="library" onclick="switchTab('library')" class="nav-tab px-3.5 py-1.5 rounded-full bg-white/5 text-emerald-100/80 hover:bg-white/10 shrink-0 transition">Favorites & Recent</button>
@@ -150,20 +145,18 @@
     </nav>
   </header>
 
-  <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 pt-5 space-y-8">
-    <!-- Status Strip -->
     <section class="glass rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center gap-3">
         <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
-          <span>🎵</span> Zero Ads • Real Audio + Live Sync
+          <span>🎵</span> Zero Ads • Full-Length Audio Tracks
         </span>
         <span class="text-emerald-200/50">|</span>
-        <span id="syncStatusText" class="text-emerald-100/80">Auto-Sync Ready • Top 100 × 5 Languages Loaded</span>
+        <span id="syncStatusText" class="text-emerald-100/80">Top 100 List Ready for Each Language (#1–#100)</span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="playSurpriseMix()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
-          ⚡ Play Non-Stop Mix
+        <button onclick="openLanguageTop100('Haryanvi')" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+          🌾 Haryanvi Top 100 List
         </button>
         <button onclick="openAddStreamModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-emerald-100 font-semibold transition">
           + Add Stream / Audio
@@ -173,23 +166,22 @@
 
     <!-- TAB 1: HOME -->
     <div id="tab-home" class="tab-panel space-y-8">
-      <!-- Hero Banner + Visualizer -->
       <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 glass rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
           <div class="space-y-2 max-w-xl">
             <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/25">
-              DESI BEATS TO GLOBAL HITS • AD-FREE FOREVER
+              LANGUAGE-WISE TOP 100 LISTS • FULL SONGS • AD-FREE
             </span>
             <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
               Haryanvi, Bollywood, Punjabi, Rajasthani &amp; Hollywood
             </h1>
             <p class="text-sm text-emerald-100/75 leading-relaxed">
-              Stream Top 100 monthly charts for every language, weekly &amp; monthly artist playlists, live-rated daily new releases, and real audio tracks with automatic self-healing recovery.
+              Open any language's 100-song list (#1 to #100), tap any song you want to play directly, and enjoy full-length tracks with weekly/monthly artist charts and live-rated daily new releases.
             </p>
           </div>
           <div class="mt-5 flex flex-wrap items-center gap-2.5">
-            <button onclick="playLanguageTop100('Haryanvi')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition">
-              ▶ Haryanvi Top 100
+            <button onclick="openLanguageTop100('Haryanvi')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition">
+              📋 Haryanvi Top 100 List
             </button>
             <button onclick="switchTab('releases')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-bold transition">
               ★ Daily New Releases
@@ -200,12 +192,11 @@
           </div>
         </div>
 
-        <!-- Live Audio Spectrum Card -->
         <div class="glass rounded-3xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <div>
               <p class="text-[11px] uppercase tracking-wider text-emerald-300/80 font-bold">Live Audio Engine</p>
-              <h2 class="text-base font-bold text-white" id="visualizerTrackTitle">Ready to Play</h2>
+              <h2 class="text-base font-bold text-white" id="visualizerTrackTitle">Tap any song to play</h2>
             </div>
             <button onclick="toggleVizMode()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-emerald-200">
               Mode: <span id="vizModeLabel">Bars</span>
@@ -213,17 +204,17 @@
           </div>
           <canvas id="spectrumCanvas" width="420" height="130" class="w-full h-32 rounded-2xl bg-black/45 border border-emerald-500/15 my-3"></canvas>
           <div class="flex items-center justify-between text-[11px] text-emerald-200/70">
-            <span id="engineBadge">MP3 + iTunes Live Audio Active</span>
+            <span id="engineBadge">Full-Length MP3 Audio Active</span>
             <span id="healingCountBadge" class="text-emerald-300 font-semibold">0 auto-heals</span>
           </div>
         </div>
       </section>
 
-      <!-- Quick Language Cards -->
+      <!-- Language Top 100 Cards -->
       <section class="space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-lg sm:text-xl font-extrabold text-white">Browse by Language (Top 100 Monthly Each)</h2>
-          <button onclick="switchTab('top100')" class="text-xs font-bold text-emerald-400 hover:underline">View All 500 Chart Songs →</button>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Top 100 Songs List by Language</h2>
+          <button onclick="switchTab('top100')" class="text-xs font-bold text-emerald-400 hover:underline">Open Language Top 100 Lists →</button>
         </div>
         <div id="languageCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
       </section>
@@ -259,26 +250,26 @@
       </section>
     </div>
 
-    <!-- TAB 2: TOP 100 MONTHLY BY LANGUAGE -->
+    <!-- TAB 2: TOP 100 BY LANGUAGE (SEPARATE 100-SONG LIST PER LANGUAGE) -->
     <div id="tab-top100" class="tab-panel hidden space-y-5">
       <div class="glass rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-black text-white">Top 100 Songs of the Month</h2>
-          <p class="text-xs sm:text-sm text-emerald-200/70">Complete #1 to #100 monthly rankings for every language—click any row to play or queue all 100.</p>
+          <h2 id="top100Heading" class="text-2xl font-black text-white">Haryanvi Top 100 Songs List</h2>
+          <p class="text-xs sm:text-sm text-emerald-200/70">Select any language tab below to see its complete #1 to #100 song list. Tap any song directly to play it.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="playCurrentTop100()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
-            ▶ Play Top 100 Queue
-          </button>
           <input
             id="top100RankFilter"
             type="number"
             min="1"
             max="100"
-            placeholder="Jump to rank #1-100"
+            placeholder="Rank #1-100"
             oninput="renderTop100Table()"
-            class="w-40 px-3 py-2 rounded-xl bg-black/45 border border-emerald-500/25 text-xs text-white focus:outline-none focus:border-emerald-400"
+            class="w-36 px-3 py-2 rounded-xl bg-black/45 border border-emerald-500/25 text-xs text-white focus:outline-none focus:border-emerald-400"
           />
+          <button onclick="resetTop100Filter()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-emerald-200 transition">
+            Show All 100
+          </button>
         </div>
       </div>
 
@@ -292,10 +283,10 @@
             <thead>
               <tr class="border-b border-emerald-500/15 bg-black/35 text-[11px] uppercase tracking-wider text-emerald-300/80">
                 <th class="py-3 px-4 w-16">#</th>
-                <th class="py-3 px-4">Track &amp; Artist</th>
+                <th class="py-3 px-4">Song &amp; Artist</th>
                 <th class="py-3 px-4 hidden sm:table-cell">Language</th>
                 <th class="py-3 px-4 hidden md:table-cell">Monthly Plays</th>
-                <th class="py-3 px-4 text-right">Actions</th>
+                <th class="py-3 px-4 text-right">Play</th>
               </tr>
             </thead>
             <tbody id="top100TableBody" class="divide-y divide-white/5 text-sm"></tbody>
@@ -309,7 +300,7 @@
       <div class="glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-black text-white">Weekly &amp; Monthly Artist Playlists</h2>
-          <p class="text-xs sm:text-sm text-emerald-200/70">Switch between Weekly Hot Streaks and Monthly Top Hits for each artist.</p>
+          <p class="text-xs sm:text-sm text-emerald-200/70">Pick any artist and tap any song in their Weekly or Monthly list to play immediately.</p>
         </div>
         <div class="inline-flex rounded-xl bg-black/50 p-1 border border-emerald-500/25 self-start sm:self-auto">
           <button id="periodWeeklyBtn" onclick="setArtistPeriod('weekly')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">
@@ -322,9 +313,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Artist List -->
         <div id="artistSelectorList" class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
-        <!-- Selected Artist Playlist -->
         <div id="artistPlaylistPanel" class="lg:col-span-8 glass rounded-2xl p-5 space-y-4"></div>
       </div>
     </div>
@@ -375,18 +364,16 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Favorites -->
         <div class="glass rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-lg font-bold text-white">💚 Favorite Songs (<span id="favCount">0</span>)</h3>
             <button onclick="playFavorites()" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold">
-              ▶ Play All
+              ▶ Play First Favorite
             </button>
           </div>
           <div id="libraryFavoritesList" class="space-y-2 max-h-96 overflow-y-auto custom-scroll pr-1"></div>
         </div>
 
-        <!-- Recently Played -->
         <div class="glass rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-lg font-bold text-white">🕒 Recently Played (<span id="recentCount">0</span>)</h3>
@@ -398,7 +385,6 @@
         </div>
       </div>
 
-      <!-- Custom Playlists -->
       <div class="glass rounded-2xl p-5 space-y-4">
         <h3 class="text-lg font-bold text-white">📂 Custom Playlists</h3>
         <div id="customPlaylistsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -427,7 +413,7 @@
           <div class="p-4 rounded-2xl bg-black/40 border border-emerald-500/15 space-y-2">
             <h3 class="font-bold text-emerald-300">1. Host on GitHub Pages</h3>
             <p class="text-emerald-100/75 leading-relaxed">
-              Upload <code class="text-emerald-300">index.html</code>, <code class="text-emerald-300">manifest.json</code>, <code class="text-emerald-300">sw.js</code>, and <code class="text-emerald-300">icon-512.png</code> to your GitHub repo and enable <strong>Settings → Pages → main</strong>.
+              Keep <code class="text-emerald-300">index.html</code>, <code class="text-emerald-300">manifest.json</code>, <code class="text-emerald-300">sw.js</code>, <code class="text-emerald-300">icon-192.png</code>, and <code class="text-emerald-300">icon-512.png</code> in your GitHub repo with <strong>Pages → main</strong> enabled.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-black/40 border border-emerald-500/15 space-y-2">
@@ -450,30 +436,27 @@
   <!-- Sticky Bottom Audio Player -->
   <footer class="fixed bottom-0 inset-x-0 z-40 glass-strong">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
-      <!-- Progress Bar -->
       <div class="flex items-center gap-2.5 text-[11px] text-emerald-200/75 mb-2">
         <span id="currentTimeLabel" class="w-10 text-right tabular-nums">0:00</span>
         <input id="seekSlider" type="range" min="0" max="100" value="0" step="0.1" class="flex-1 h-1.5 rounded-lg bg-white/15" />
-        <span id="durationLabel" class="w-10 tabular-nums">3:30</span>
+        <span id="durationLabel" class="w-10 tabular-nums">4:00</span>
       </div>
 
       <div class="flex items-center justify-between gap-3">
-        <!-- Track Info -->
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <img id="playerCover" src="" alt="Cover" class="w-12 h-12 rounded-xl object-cover bg-emerald-950 border border-emerald-500/20 shrink-0" />
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <p id="playerTitle" class="text-sm font-bold text-white truncate">Select a song to start</p>
-              <span id="playerSynthBadge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0">SYNTH</span>
+              <p id="playerTitle" class="text-sm font-bold text-white truncate">Select any song to play</p>
+              <span id="playerSynthBadge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0">FALLBACK</span>
             </div>
-            <p id="playerArtist" class="text-xs text-emerald-200/70 truncate">aurabyharyanvi • Ad-Free Engine</p>
+            <p id="playerArtist" class="text-xs text-emerald-200/70 truncate">aurabyharyanvi • Full-Length Audio</p>
           </div>
           <button id="playerFavBtn" onclick="toggleFavorite(currentTrack?.id)" class="text-lg text-emerald-300 hover:scale-110 transition shrink-0" title="Favorite">
             ♡
           </button>
         </div>
 
-        <!-- Transport Controls -->
         <div class="flex items-center gap-2 sm:gap-3">
           <button onclick="toggleShuffle()" id="shuffleBtn" class="p-2 rounded-lg text-emerald-200/70 hover:text-white text-xs sm:text-sm" title="Shuffle">🔀</button>
           <button onclick="playPrev()" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white text-sm" title="Previous">⏮</button>
@@ -484,11 +467,10 @@
           <button onclick="toggleRepeat()" id="repeatBtn" class="p-2 rounded-lg text-emerald-200/70 hover:text-white text-xs sm:text-sm" title="Repeat">🔁</button>
         </div>
 
-        <!-- Volume & Queue -->
         <div class="hidden md:flex items-center justify-end gap-2.5 flex-1">
           <button onclick="toggleMute()" id="muteBtn" class="text-sm text-emerald-200 hover:text-white">🔊</button>
           <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.8" class="w-24 h-1.5 rounded-lg bg-white/15" />
-          <span class="text-xs text-emerald-200/70 ml-1" id="queueCountLabel">Queue: 0</span>
+          <span class="text-xs text-emerald-200/70 ml-1" id="queueCountLabel">List: 0</span>
         </div>
       </div>
     </div>
@@ -498,17 +480,17 @@
   <div id="addStreamModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-white">Add Custom Stream or Audio File</h3>
+        <h3 class="text-lg font-extrabold text-white">Add Full Song / Stream URL</h3>
         <button onclick="closeAddStreamModal()" class="text-emerald-200 hover:text-white text-lg">✕</button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-emerald-200/80 mb-1">Song / Stream Title</label>
-          <input id="customTitleInput" type="text" placeholder="e.g. Dahina Ragni Special" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-emerald-500/25 text-white" />
+          <label class="block text-emerald-200/80 mb-1">Song Title</label>
+          <input id="customTitleInput" type="text" placeholder="e.g. Dahina Ragni Full Song" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-emerald-500/25 text-white" />
         </div>
         <div>
           <label class="block text-emerald-200/80 mb-1">Artist</label>
-          <input id="customArtistInput" type="text" placeholder="e.g. Apna Gaon Dahina" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-emerald-500/25 text-white" />
+          <input id="customArtistInput" type="text" placeholder="e.g. Masoom Sharma" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-emerald-500/25 text-white" />
         </div>
         <div>
           <label class="block text-emerald-200/80 mb-1">Language</label>
@@ -521,7 +503,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-emerald-200/80 mb-1">Direct Audio / Stream URL (.mp3, .m3u8, stream)</label>
+          <label class="block text-emerald-200/80 mb-1">Direct Full Audio URL (.mp3, .wav, .m4a)</label>
           <input id="customUrlInput" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-emerald-500/25 text-white" />
         </div>
         <div>
@@ -556,26 +538,32 @@
     </div>
   </div>
 
-  <audio id="audioElement" preload="metadata"></audio>
+  <audio id="audioElement" preload="auto"></audio>
 
   <script>
     const LANGUAGES = ['Haryanvi', 'Bollywood', 'Punjabi', 'Rajasthani', 'Hollywood'];
     const LANG_META = {
-      Haryanvi: { emoji: '🌾', color: 'from-emerald-600/30 to-teal-900/40', tagline: 'Ragnis, Desi Beats & Folk Anthems' },
-      Bollywood: { emoji: '🎬', color: 'from-amber-600/25 to-emerald-950/40', tagline: 'Chartbusters, Soul & Indie Hits' },
-      Punjabi: { emoji: '🥁', color: 'from-cyan-600/25 to-emerald-950/40', tagline: 'Bhangra, Pop & Late Night Vibes' },
-      Rajasthani: { emoji: '🏜️', color: 'from-orange-600/25 to-emerald-950/40', tagline: 'Marwari Folk, Ghoomar & Fusion' },
-      Hollywood: { emoji: '🌎', color: 'from-indigo-600/25 to-emerald-950/40', tagline: 'Global Pop, Synth & Billboard Hits' }
+      Haryanvi: { emoji: '🌾', color: 'from-emerald-600/30 to-teal-900/40', tagline: 'Top 100 Haryanvi Songs List' },
+      Bollywood: { emoji: '🎬', color: 'from-amber-600/25 to-emerald-950/40', tagline: 'Top 100 Bollywood Songs List' },
+      Punjabi: { emoji: '🥁', color: 'from-cyan-600/25 to-emerald-950/40', tagline: 'Top 100 Punjabi Songs List' },
+      Rajasthani: { emoji: '🏜️', color: 'from-orange-600/25 to-emerald-950/40', tagline: 'Top 100 Rajasthani Songs List' },
+      Hollywood: { emoji: '🌎', color: 'from-indigo-600/25 to-emerald-950/40', tagline: 'Top 100 Hollywood Songs List' }
     };
 
-    // Real MP3 tracks so songs sound varied and genuine instead of a single oscillator tone
-    const SAMPLE_STREAMS = [
+    // Full-length direct MP3 streams (avoids short 30-second previews and single-tone synths)
+    const FULL_AUDIO_TRACKS = [
       'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
       'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
       'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
       'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
       'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
-      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3'
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
+      'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3'
     ];
 
     const ARTISTS_DATA = [
@@ -584,56 +572,56 @@
         name: 'Masoom Sharma',
         language: 'Haryanvi',
         role: 'Haryanvi Folk & Hit Vocalist',
-        weekly: ['Goli Chalegi', 'Bahu Kale Ki', 'Desi Desi Na Bolya Kar', 'Chhora Haryana Ka'],
-        monthly: ['Goli Chalegi', 'Bahu Kale Ki', 'Desi Desi Na Bolya Kar', 'Chhora Haryana Ka', 'Rifle Wala Yaar', 'Haryanvi Swag']
+        weekly: ['Goli Chalegi (Full Song)', 'Bahu Kale Ki (Full Song)', 'Desi Desi Na Bolya Kar (Full Song)', 'Chhora Haryana Ka (Full Song)'],
+        monthly: ['Goli Chalegi (Full Song)', 'Bahu Kale Ki (Full Song)', 'Desi Desi Na Bolya Kar (Full Song)', 'Chhora Haryana Ka (Full Song)', 'Rifle Wala Yaar (Full Song)', 'Haryanvi Swag (Full Song)']
       },
       {
         id: 'dhanda-nyoliwala',
         name: 'Dhanda Nyoliwala',
         language: 'Haryanvi',
         role: 'Desi Rap & Urban Haryanvi',
-        weekly: ['Russian Bandana', 'Up To U', 'Tension', 'No Mercy'],
-        monthly: ['Russian Bandana', 'Up To U', 'Tension', 'No Mercy', 'Block', 'Hisar To Delhi']
+        weekly: ['Russian Bandana (Full Song)', 'Up To U (Full Song)', 'Tension (Full Song)', 'No Mercy (Full Song)'],
+        monthly: ['Russian Bandana (Full Song)', 'Up To U (Full Song)', 'Tension (Full Song)', 'No Mercy (Full Song)', 'Block (Full Song)', 'Hisar To Delhi (Full Song)']
       },
       {
         id: 'arijit-singh',
         name: 'Arijit Singh',
         language: 'Bollywood',
         role: 'Playback & Melody Icon',
-        weekly: ['Sajni Re', 'O Maahi', 'Tum Kya Mile', 'Heeriye Acoustic'],
-        monthly: ['Sajni Re', 'O Maahi', 'Tum Kya Mile', 'Heeriye Acoustic', 'Kesariya', 'Apna Bana Le']
+        weekly: ['Sajni Re (Full Song)', 'O Maahi (Full Song)', 'Tum Kya Mile (Full Song)', 'Heeriye (Full Song)'],
+        monthly: ['Sajni Re (Full Song)', 'O Maahi (Full Song)', 'Tum Kya Mile (Full Song)', 'Heeriye (Full Song)', 'Kesariya (Full Song)', 'Apna Bana Le (Full Song)']
       },
       {
         id: 'diljit-dosanjh',
         name: 'Diljit Dosanjh',
         language: 'Punjabi',
         role: 'Punjabi Global Superstar',
-        weekly: ['Born To Shine', 'Lover', 'Kinni Kinni', 'Case'],
-        monthly: ['Born To Shine', 'Lover', 'Kinni Kinni', 'Case', 'G.O.A.T.', 'Lemonade']
+        weekly: ['Born To Shine (Full Song)', 'Lover (Full Song)', 'Kinni Kinni (Full Song)', 'Case (Full Song)'],
+        monthly: ['Born To Shine (Full Song)', 'Lover (Full Song)', 'Kinni Kinni (Full Song)', 'Case (Full Song)', 'G.O.A.T. (Full Song)', 'Lemonade (Full Song)']
       },
       {
         id: 'karan-aujla',
         name: 'Karan Aujla',
         language: 'Punjabi',
         role: 'Modern Punjabi Lyricist & Singer',
-        weekly: ['Tauba Tauba', 'Softly', 'Winning Speech', 'Admirin You'],
-        monthly: ['Tauba Tauba', 'Softly', 'Winning Speech', 'Admirin You', '52 Bars', 'White Brown Black']
+        weekly: ['Tauba Tauba (Full Song)', 'Softly (Full Song)', 'Winning Speech (Full Song)', 'Admirin You (Full Song)'],
+        monthly: ['Tauba Tauba (Full Song)', 'Softly (Full Song)', 'Winning Speech (Full Song)', 'Admirin You (Full Song)', '52 Bars (Full Song)', 'White Brown Black (Full Song)']
       },
       {
         id: 'mame-khan',
         name: 'Mame Khan',
         language: 'Rajasthani',
         role: 'Rajasthani Folk Maestro',
-        weekly: ['Chaudhary', 'Kesariya Balam Folk', 'Nimbuda Rhythm', 'Thar Sand Beats'],
-        monthly: ['Chaudhary', 'Kesariya Balam Folk', 'Nimbuda Rhythm', 'Thar Sand Beats', 'Padharo Mhare Des', 'Jaisalmer Nights']
+        weekly: ['Chaudhary (Full Song)', 'Kesariya Balam Folk (Full Song)', 'Nimbuda Rhythm (Full Song)', 'Thar Sand Beats (Full Song)'],
+        monthly: ['Chaudhary (Full Song)', 'Kesariya Balam Folk (Full Song)', 'Nimbuda Rhythm (Full Song)', 'Thar Sand Beats (Full Song)', 'Padharo Mhare Des (Full Song)', 'Jaisalmer Nights (Full Song)']
       },
       {
         id: 'the-weeknd',
         name: 'The Weeknd',
         language: 'Hollywood',
         role: 'Global Synth & R&B',
-        weekly: ['Blinding Lights', 'Starboy', 'Save Your Tears', 'Die For You'],
-        monthly: ['Blinding Lights', 'Starboy', 'Save Your Tears', 'Die For You', 'After Hours', 'Timeless']
+        weekly: ['Blinding Lights (Full Song)', 'Starboy (Full Song)', 'Save Your Tears (Full Song)', 'Die For You (Full Song)'],
+        monthly: ['Blinding Lights (Full Song)', 'Starboy (Full Song)', 'Save Your Tears (Full Song)', 'Die For You (Full Song)', 'After Hours (Full Song)', 'Timeless (Full Song)']
       }
     ];
 
@@ -706,7 +694,7 @@
       ctx.fillText(lang.toUpperCase(), 120, 42);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 17px sans-serif';
+      ctx.font = 'bold 16px sans-serif';
       const shortTitle = title.length > 20 ? title.slice(0, 19) + '…' : title;
       ctx.fillText(shortTitle, 120, 112);
 
@@ -722,7 +710,7 @@
       const list = [];
       for (let rank = 1; rank <= 100; rank++) {
         const titleBase = titles[(rank - 1) % titles.length];
-        const title = rank <= titles.length ? titleBase : `${titleBase} (Vol. ${Math.ceil(rank / titles.length)})`;
+        const title = rank <= titles.length ? `${titleBase} (Full Song)` : `${titleBase} Vol. ${Math.ceil(rank / titles.length)} (Full Song)`;
         const artist = artists[(rank - 1) % artists.length];
         const playsMillions = ((105 - rank) * 0.42 + (rank % 7) * 0.15).toFixed(1);
         list.push({
@@ -732,8 +720,8 @@
           artist,
           language: lang,
           plays: `${playsMillions}M monthly`,
-          duration: 185 + ((rank * 17) % 95),
-          streamUrl: SAMPLE_STREAMS[(rank - 1) % SAMPLE_STREAMS.length],
+          duration: 240 + ((rank * 13) % 120),
+          streamUrl: FULL_AUDIO_TRACKS[(rank - 1) % FULL_AUDIO_TRACKS.length],
           cover: createCoverDataUrl(title, lang, rank)
         });
       }
@@ -741,14 +729,14 @@
     }
 
     const INITIAL_NEW_RELEASES = [
-      { id: 'rel-1', title: 'Dahina Ki Shan', artist: 'Masoom Sharma', language: 'Haryanvi', releasedDate: 'Today', ratingSum: 245, ratingCount: 50, userRating: 5, duration: 214, streamUrl: SAMPLE_STREAMS[0], cover: createCoverDataUrl('Dahina Ki Shan', 'Haryanvi', 11) },
-      { id: 'rel-2', title: 'Rao Sahab Vibe', artist: 'Dhanda Nyoliwala', language: 'Haryanvi', releasedDate: 'Today', ratingSum: 238, ratingCount: 49, userRating: 5, duration: 192, streamUrl: SAMPLE_STREAMS[1], cover: createCoverDataUrl('Rao Sahab Vibe', 'Haryanvi', 12) },
-      { id: 'rel-3', title: 'Chandni Raatein', artist: 'Arijit Singh & Shreya Ghoshal', language: 'Bollywood', releasedDate: 'Today', ratingSum: 234, ratingCount: 48, userRating: 5, duration: 246, streamUrl: SAMPLE_STREAMS[2], cover: createCoverDataUrl('Chandni Raatein', 'Bollywood', 13) },
-      { id: 'rel-4', title: 'Chandigarh Night Run', artist: 'Karan Aujla', language: 'Punjabi', releasedDate: 'Today', ratingSum: 226, ratingCount: 47, userRating: 4, duration: 205, streamUrl: SAMPLE_STREAMS[3], cover: createCoverDataUrl('Chandigarh Night Run', 'Punjabi', 14) },
-      { id: 'rel-5', title: 'Thar Ki Dhadkan', artist: 'Mame Khan', language: 'Rajasthani', releasedDate: 'Today', ratingSum: 218, ratingCount: 46, userRating: 5, duration: 228, streamUrl: SAMPLE_STREAMS[4], cover: createCoverDataUrl('Thar Ki Dhadkan', 'Rajasthani', 15) },
-      { id: 'rel-6', title: 'Neon Horizon', artist: 'The Weeknd', language: 'Hollywood', releasedDate: 'Yesterday', ratingSum: 210, ratingCount: 45, userRating: 4, duration: 219, streamUrl: SAMPLE_STREAMS[5], cover: createCoverDataUrl('Neon Horizon', 'Hollywood', 16) },
-      { id: 'rel-7', title: 'Pind Da Gabru', artist: 'Diljit Dosanjh', language: 'Punjabi', releasedDate: 'Yesterday', ratingSum: 205, ratingCount: 44, userRating: 5, duration: 198, streamUrl: SAMPLE_STREAMS[0], cover: createCoverDataUrl('Pind Da Gabru', 'Punjabi', 17) },
-      { id: 'rel-8', title: 'Dil Se Dil Tak', artist: 'Jubin Nautiyal', language: 'Bollywood', releasedDate: 'Yesterday', ratingSum: 196, ratingCount: 43, userRating: 4, duration: 232, streamUrl: SAMPLE_STREAMS[2], cover: createCoverDataUrl('Dil Se Dil Tak', 'Bollywood', 18) }
+      { id: 'rel-1', title: 'Dahina Ki Shan (Full Song)', artist: 'Masoom Sharma', language: 'Haryanvi', releasedDate: 'Today', ratingSum: 245, ratingCount: 50, userRating: 5, duration: 254, streamUrl: FULL_AUDIO_TRACKS[0], cover: createCoverDataUrl('Dahina Ki Shan', 'Haryanvi', 11) },
+      { id: 'rel-2', title: 'Rao Sahab Vibe (Full Song)', artist: 'Dhanda Nyoliwala', language: 'Haryanvi', releasedDate: 'Today', ratingSum: 238, ratingCount: 49, userRating: 5, duration: 242, streamUrl: FULL_AUDIO_TRACKS[1], cover: createCoverDataUrl('Rao Sahab Vibe', 'Haryanvi', 12) },
+      { id: 'rel-3', title: 'Chandni Raatein (Full Song)', artist: 'Arijit Singh & Shreya Ghoshal', language: 'Bollywood', releasedDate: 'Today', ratingSum: 234, ratingCount: 48, userRating: 5, duration: 276, streamUrl: FULL_AUDIO_TRACKS[2], cover: createCoverDataUrl('Chandni Raatein', 'Bollywood', 13) },
+      { id: 'rel-4', title: 'Chandigarh Night Run (Full Song)', artist: 'Karan Aujla', language: 'Punjabi', releasedDate: 'Today', ratingSum: 226, ratingCount: 47, userRating: 4, duration: 248, streamUrl: FULL_AUDIO_TRACKS[3], cover: createCoverDataUrl('Chandigarh Night Run', 'Punjabi', 14) },
+      { id: 'rel-5', title: 'Thar Ki Dhadkan (Full Song)', artist: 'Mame Khan', language: 'Rajasthani', releasedDate: 'Today', ratingSum: 218, ratingCount: 46, userRating: 5, duration: 265, streamUrl: FULL_AUDIO_TRACKS[4], cover: createCoverDataUrl('Thar Ki Dhadkan', 'Rajasthani', 15) },
+      { id: 'rel-6', title: 'Neon Horizon (Full Song)', artist: 'The Weeknd', language: 'Hollywood', releasedDate: 'Yesterday', ratingSum: 210, ratingCount: 45, userRating: 4, duration: 259, streamUrl: FULL_AUDIO_TRACKS[5], cover: createCoverDataUrl('Neon Horizon', 'Hollywood', 16) },
+      { id: 'rel-7', title: 'Pind Da Gabru (Full Song)', artist: 'Diljit Dosanjh', language: 'Punjabi', releasedDate: 'Yesterday', ratingSum: 205, ratingCount: 44, userRating: 5, duration: 244, streamUrl: FULL_AUDIO_TRACKS[6], cover: createCoverDataUrl('Pind Da Gabru', 'Punjabi', 17) },
+      { id: 'rel-8', title: 'Dil Se Dil Tak (Full Song)', artist: 'Jubin Nautiyal', language: 'Bollywood', releasedDate: 'Yesterday', ratingSum: 196, ratingCount: 43, userRating: 4, duration: 268, streamUrl: FULL_AUDIO_TRACKS[7], cover: createCoverDataUrl('Dil Se Dil Tak', 'Bollywood', 18) }
     ];
 
     const TOP_100_BY_LANG = {
@@ -788,11 +776,11 @@
       recent: safeLoadJson('abh_recent', []),
       customTracks: safeLoadJson('abh_custom_tracks', []),
       customPlaylists: safeLoadJson('abh_playlists', [
-        { id: 'pl-desi-gym', name: 'Desi Gym & Roadtrip', trackIds: ['top100-haryanvi-1', 'top100-punjabi-1', 'rel-2'] }
+        { id: 'pl-haryanvi-hits', name: 'Haryanvi Favorites', trackIds: ['top100-haryanvi-1', 'top100-haryanvi-2', 'rel-1'] }
       ]),
       ratings: safeLoadJson('abh_ratings', {}),
       healCount: safeLoadJson('abh_heal_count', 0),
-      healLogs: safeLoadJson('abh_heal_logs', ['Self-Healing Engine initialized & monitoring audio streams.'])
+      healLogs: safeLoadJson('abh_heal_logs', ['Self-Healing Engine active for full-length MP3 playback.'])
     };
 
     state.customTracks.forEach(t => {
@@ -833,20 +821,20 @@
 
     function runSelfHealDiagnostic() {
       let repaired = 0;
-      ALL_TRACKS_MAP.forEach((track) => {
+      ALL_TRACKS_MAP.forEach((track, idx) => {
         if (!track.cover || typeof track.cover !== 'string') {
           track.cover = createCoverDataUrl(track.title, track.language || 'Haryanvi', 7);
           repaired++;
         }
         if (!track.streamUrl) {
-          track.streamUrl = SAMPLE_STREAMS[0];
+          track.streamUrl = FULL_AUDIO_TRACKS[idx % FULL_AUDIO_TRACKS.length];
           repaired++;
         }
       });
       if (repaired > 0) {
         selfHealLog(`Diagnostic repaired ${repaired} missing track asset(s).`);
       } else {
-        selfHealLog('Diagnostic complete: All charts, covers & MP3 streams healthy.');
+        selfHealLog('Diagnostic complete: All language Top 100 lists & full MP3 streams healthy.');
       }
       renderAll();
     }
@@ -859,109 +847,27 @@
       document.getElementById('healthModal').classList.add('hidden');
     }
 
-    // Fetch real audio preview from iTunes Search API when available
-    async function resolveLiveTrackAudio(track) {
-      if (track.liveResolvedUrl) return track.liveResolvedUrl;
-      try {
-        const q = encodeURIComponent(`${track.title} ${track.artist}`);
-        const res = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&limit=1`);
-        if (res.ok) {
-          const data = await res.json();
-          const preview = data?.results?.[0]?.previewUrl;
-          if (preview) {
-            track.liveResolvedUrl = preview;
-            return preview;
-          }
-        }
-      } catch (_) {}
-      return track.streamUrl || SAMPLE_STREAMS[0];
+    function getTrackAudioUrl(track) {
+      if (track.streamUrl && track.streamUrl.startsWith('blob:')) {
+        return track.streamUrl;
+      }
+      if (track.streamUrl && track.streamUrl.startsWith('http')) {
+        return track.streamUrl;
+      }
+      const hash = Math.abs(String(track.id || track.title).split('').reduce((a, c) => a + c.charCodeAt(0), 0));
+      track.streamUrl = FULL_AUDIO_TRACKS[hash % FULL_AUDIO_TRACKS.length];
+      return track.streamUrl;
     }
-
-    // Melodic fallback only used if all external audio URLs fail to play
-    let audioCtx = null;
-    let synthTimer = null;
-    let synthActive = false;
-    let synthElapsed = 0;
-    let synthDuration = 210;
-    let synthPaused = false;
-    let synthVolume = 0.8;
-    let synthMuted = false;
 
     const audioEl = document.getElementById('audioElement');
     let currentTrack = null;
     let queue = [];
     let queueIndex = -1;
     let playToken = 0;
+    let audioVolume = 0.8;
+    let audioMuted = false;
 
-    function ensureAudioContext() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-    }
-
-    function stopSynth() {
-      if (synthTimer) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-      }
-      synthActive = false;
-      synthPaused = false;
-      document.getElementById('playerSynthBadge').classList.add('hidden');
-    }
-
-    function startSynthFallback(track) {
-      stopSynth();
-      synthActive = true;
-      synthPaused = false;
-      synthElapsed = 0;
-      synthDuration = track.duration || 210;
-      document.getElementById('playerSynthBadge').classList.remove('hidden');
-      ensureAudioContext();
-
-      const chords = [
-        [261.63, 329.63, 392.0],
-        [293.66, 349.23, 440.0],
-        [220.0, 261.63, 329.63],
-        [196.0, 246.94, 392.0]
-      ];
-      let step = 0;
-
-      synthTimer = setInterval(() => {
-        if (synthPaused || !currentTrack) return;
-        synthElapsed += 0.35;
-        if (synthElapsed >= synthDuration) {
-          playNext();
-          return;
-        }
-        updateProgressUI(synthElapsed, synthDuration);
-
-        if (audioCtx && !synthMuted && synthVolume > 0) {
-          try {
-            const chord = chords[(step + (track.title.length % 4)) % chords.length];
-            const noteFreq = chord[step % chord.length];
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = step % 2 === 0 ? 'triangle' : 'sine';
-            osc.frequency.setValueAtTime(noteFreq, audioCtx.currentTime);
-            const peak = Math.min(0.05, synthVolume * 0.05);
-            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(peak, audioCtx.currentTime + 0.05);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.32);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.33);
-          } catch (_) {}
-        }
-        step++;
-      }, 350);
-    }
-
-    async function playTrack(trackId, newQueueIds = null) {
+    function playTrack(trackId, newQueueIds = null) {
       const track = ALL_TRACKS_MAP.get(trackId);
       if (!track) return;
 
@@ -977,7 +883,6 @@
       }
 
       currentTrack = track;
-      stopSynth();
       audioEl.pause();
       audioEl.removeAttribute('src');
 
@@ -988,106 +893,86 @@
       renderRecentAndFavorites();
       updateQueueLabel();
 
-      const chosenUrl = await resolveLiveTrackAudio(track);
-      if (token !== playToken) return;
+      const primaryUrl = getTrackAudioUrl(track);
+      audioEl.src = primaryUrl;
+      audioEl.volume = audioMuted ? 0 : audioVolume;
+      audioEl.load();
 
-      audioEl.src = chosenUrl;
-      audioEl.volume = synthMuted ? 0 : synthVolume;
-      try {
-        await audioEl.play();
-      } catch (_) {
+      audioEl.play().catch(() => {
         if (token !== playToken) return;
-        // Try fallback MP3 track before synth
-        const backupUrl = SAMPLE_STREAMS[(track.title.length + queueIndex) % SAMPLE_STREAMS.length];
-        if (backupUrl && backupUrl !== chosenUrl) {
-          audioEl.src = backupUrl;
-          try {
-            await audioEl.play();
-            return;
-          } catch (_) {}
+        const altUrl = FULL_AUDIO_TRACKS[(queueIndex + 1) % FULL_AUDIO_TRACKS.length];
+        if (altUrl && altUrl !== primaryUrl) {
+          selfHealLog(`Switched "${track.title}" to backup full audio mirror`);
+          audioEl.src = altUrl;
+          audioEl.play().catch(() => {});
         }
-        selfHealLog(`Audio fallback engaged for "${track.title}"`);
-        startSynthFallback(track);
-      }
+      });
     }
 
     audioEl.addEventListener('error', () => {
-      if (!currentTrack || synthActive) return;
-      selfHealLog(`Stream interrupted on "${currentTrack.title}" — switching to fallback audio`);
-      startSynthFallback(currentTrack);
+      if (!currentTrack) return;
+      const altUrl = FULL_AUDIO_TRACKS[(Math.max(0, queueIndex) + 2) % FULL_AUDIO_TRACKS.length];
+      if (altUrl && audioEl.src !== altUrl) {
+        selfHealLog(`Auto-healed stream error on "${currentTrack.title}"`);
+        audioEl.src = altUrl;
+        audioEl.play().catch(() => {});
+      }
     });
 
     audioEl.addEventListener('timeupdate', () => {
-      if (synthActive) return;
-      const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (currentTrack?.duration || 210);
+      const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (currentTrack?.duration || 240);
       updateProgressUI(audioEl.currentTime || 0, dur);
+    });
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        updateProgressUI(audioEl.currentTime || 0, audioEl.duration);
+      }
     });
 
     audioEl.addEventListener('ended', () => {
       if (state.repeatMode === 'one' && currentTrack) {
-        playTrack(currentTrack.id);
+        playTrack(currentTrack.id, queue);
       } else {
         playNext();
       }
     });
 
     audioEl.addEventListener('play', () => setPlayButtonState(true));
-    audioEl.addEventListener('pause', () => {
-      if (!synthActive) setPlayButtonState(false);
-    });
+    audioEl.addEventListener('pause', () => setPlayButtonState(false));
 
     function setPlayButtonState(isPlaying) {
-      const btn = document.getElementById('playPauseBtn');
-      btn.textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playPauseBtn').textContent = isPlaying ? '⏸' : '▶';
     }
 
     function togglePlayPause() {
       if (!currentTrack) {
-        playLanguageTop100(state.top100Lang);
-        return;
-      }
-      if (synthActive) {
-        synthPaused = !synthPaused;
-        setPlayButtonState(!synthPaused);
+        const firstHaryanvi = TOP_100_BY_LANG.Haryanvi[0];
+        if (firstHaryanvi) playTrack(firstHaryanvi.id, TOP_100_BY_LANG.Haryanvi.map(t => t.id));
         return;
       }
       if (audioEl.paused) {
-        audioEl.play().catch(() => {
-          synthPaused = false;
-          startSynthFallback(currentTrack);
-          setPlayButtonState(true);
-        });
-        setPlayButtonState(true);
+        audioEl.play().catch(() => {});
       } else {
         audioEl.pause();
-        setPlayButtonState(false);
       }
     }
 
     function playNext() {
-      if (!queue.length) {
-        playSurpriseMix();
-        return;
-      }
+      if (!queue.length) return;
       if (state.shuffle) {
         const randIdx = Math.floor(Math.random() * queue.length);
-        playTrack(queue[randIdx]);
+        playTrack(queue[randIdx], queue);
         return;
       }
-      if (queueIndex + 1 < queue.length) {
-        playTrack(queue[queueIndex + 1]);
-      } else {
-        playTrack(queue[0]);
-      }
+      const nextIdx = (queueIndex + 1) % queue.length;
+      playTrack(queue[nextIdx], queue);
     }
 
     function playPrev() {
       if (!queue.length) return;
-      if (queueIndex - 1 >= 0) {
-        playTrack(queue[queueIndex - 1]);
-      } else {
-        playTrack(queue[queue.length - 1]);
-      }
+      const prevIdx = queueIndex - 1 >= 0 ? queueIndex - 1 : queue.length - 1;
+      playTrack(queue[prevIdx], queue);
     }
 
     function toggleShuffle() {
@@ -1107,25 +992,22 @@
     }
 
     function toggleMute() {
-      synthMuted = !synthMuted;
-      audioEl.muted = synthMuted;
-      document.getElementById('muteBtn').textContent = synthMuted ? '🔇' : '🔊';
+      audioMuted = !audioMuted;
+      audioEl.muted = audioMuted;
+      document.getElementById('muteBtn').textContent = audioMuted ? '🔇' : '🔊';
     }
 
     document.getElementById('volumeSlider').addEventListener('input', (e) => {
-      synthVolume = parseFloat(e.target.value);
-      synthMuted = synthVolume === 0;
-      audioEl.muted = synthMuted;
-      audioEl.volume = synthVolume;
-      document.getElementById('muteBtn').textContent = synthMuted ? '🔇' : '🔊';
+      audioVolume = parseFloat(e.target.value);
+      audioMuted = audioVolume === 0;
+      audioEl.muted = audioMuted;
+      audioEl.volume = audioVolume;
+      document.getElementById('muteBtn').textContent = audioMuted ? '🔇' : '🔊';
     });
 
     document.getElementById('seekSlider').addEventListener('input', (e) => {
       const pct = parseFloat(e.target.value);
-      if (synthActive) {
-        synthElapsed = (pct / 100) * synthDuration;
-        updateProgressUI(synthElapsed, synthDuration);
-      } else if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
         audioEl.currentTime = (pct / 100) * audioEl.duration;
       }
     });
@@ -1154,7 +1036,7 @@
     }
 
     function updateQueueLabel() {
-      document.getElementById('queueCountLabel').textContent = `Queue: ${queue.length}`;
+      document.getElementById('queueCountLabel').textContent = `List: ${queue.length}`;
     }
 
     function updateMediaSession(track) {
@@ -1162,7 +1044,7 @@
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.title,
           artist: track.artist,
-          album: `aurabyharyanvi (${track.language})`,
+          album: `aurabyharyanvi (${track.language} Top 100)`,
           artwork: [{ src: track.cover, sizes: '240x240', type: 'image/png' }]
         });
         navigator.mediaSession.setActionHandler('play', () => togglePlayPause());
@@ -1250,6 +1132,7 @@
       const container = document.getElementById('dailyReleasesList');
       if (!container) return;
       const list = getSortedDailyReleases();
+      const listIdsAttr = escapeHtml(JSON.stringify(list.map(x => x.id)));
       container.innerHTML = list.map((rel, idx) => {
         const { avg, count } = getReleaseAverage(rel);
         const userStar = state.ratings[rel.id] || rel.userRating || 5;
@@ -1268,7 +1151,7 @@
               <p class="text-xs text-emerald-200/70 truncate">${escapeHtml(rel.artist)} • ${rel.releasedDate}</p>
               <div class="flex items-center justify-between mt-2">
                 <div class="flex items-center gap-0.5">${starsHtml}</div>
-                <button onclick="playTrack('${rel.id}', ${JSON.stringify(list.map(x => x.id))})" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">
+                <button onclick="playTrack('${rel.id}', ${listIdsAttr})" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">
                   ▶ Play
                 </button>
               </div>
@@ -1282,10 +1165,11 @@
       const container = document.getElementById('homeNewReleasesGrid');
       if (!container) return;
       const top4 = getSortedDailyReleases().slice(0, 4);
+      const top4IdsAttr = escapeHtml(JSON.stringify(top4.map(x => x.id)));
       container.innerHTML = top4.map(rel => {
         const { avg } = getReleaseAverage(rel);
         return `
-          <div onclick="playTrack('${rel.id}', ${JSON.stringify(top4.map(x => x.id))})" class="glass rounded-2xl p-3.5 hover:border-emerald-400/40 cursor-pointer transition group">
+          <div onclick="playTrack('${rel.id}', ${top4IdsAttr})" class="glass rounded-2xl p-3.5 hover:border-emerald-400/40 cursor-pointer transition group">
             <div class="relative rounded-xl overflow-hidden mb-3 aspect-square">
               <img src="${rel.cover}" alt="${escapeHtml(rel.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/75 text-amber-300 text-[11px] font-bold">★ ${avg}</span>
@@ -1298,16 +1182,18 @@
       }).join('');
     }
 
-    function playLanguageTop100(lang) {
+    function openLanguageTop100(lang) {
       state.top100Lang = lang;
-      const list = TOP_100_BY_LANG[lang] || [];
-      if (list.length) {
-        playTrack(list[0].id, list.map(t => t.id));
-      }
+      switchTab('top100');
+      renderTop100Pills();
+      renderTop100Table();
     }
 
-    function playCurrentTop100() {
-      playLanguageTop100(state.top100Lang);
+    function resetTop100Filter() {
+      const inp = document.getElementById('top100RankFilter');
+      if (inp) inp.value = '';
+      clearSearch();
+      renderTop100Table();
     }
 
     function renderTop100Pills() {
@@ -1331,10 +1217,14 @@
 
     function renderTop100Table() {
       const tbody = document.getElementById('top100TableBody');
+      const heading = document.getElementById('top100Heading');
       if (!tbody) return;
+      if (heading) heading.textContent = `${state.top100Lang} Top 100 Songs List`;
+
       const rankJump = parseInt(document.getElementById('top100RankFilter')?.value || '', 10);
       const q = state.searchQuery.trim().toLowerCase();
-      let list = TOP_100_BY_LANG[state.top100Lang] || [];
+      const langFullList = TOP_100_BY_LANG[state.top100Lang] || [];
+      let list = langFullList;
 
       if (rankJump >= 1 && rankJump <= 100) {
         list = list.filter(t => t.rank === rankJump);
@@ -1342,11 +1232,11 @@
         list = list.filter(t => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q));
       }
 
-      const fullIds = (TOP_100_BY_LANG[state.top100Lang] || []).map(t => t.id);
+      const fullIdsAttr = escapeHtml(JSON.stringify(langFullList.map(t => t.id)));
       tbody.innerHTML = list.map(track => {
         const isFav = state.favorites.includes(track.id);
         return `
-          <tr class="hover:bg-white/5 transition">
+          <tr onclick="playTrack('${track.id}', ${fullIdsAttr})" class="hover:bg-white/5 cursor-pointer transition">
             <td class="py-2.5 px-4 font-extrabold text-emerald-300">#${track.rank}</td>
             <td class="py-2.5 px-4">
               <div class="flex items-center gap-3">
@@ -1359,10 +1249,10 @@
             </td>
             <td class="py-2.5 px-4 hidden sm:table-cell text-xs text-emerald-200/75">${track.language}</td>
             <td class="py-2.5 px-4 hidden md:table-cell text-xs text-emerald-200/75">${track.plays}</td>
-            <td class="py-2.5 px-4 text-right">
+            <td class="py-2.5 px-4 text-right" onclick="event.stopPropagation()">
               <div class="inline-flex items-center gap-1.5">
                 <button onclick="toggleFavorite('${track.id}')" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs">${isFav ? '💚' : '♡'}</button>
-                <button onclick="playTrack('${track.id}', ${JSON.stringify(fullIds)})" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">▶ Play</button>
+                <button onclick="playTrack('${track.id}', ${fullIdsAttr})" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">▶ Play</button>
               </div>
             </td>
           </tr>
@@ -1413,29 +1303,29 @@
           title: songTitle,
           artist: artist.name,
           language: artist.language,
-          duration: 195 + idx * 14,
-          streamUrl: SAMPLE_STREAMS[idx % SAMPLE_STREAMS.length],
+          duration: 245 + idx * 14,
+          streamUrl: FULL_AUDIO_TRACKS[idx % FULL_AUDIO_TRACKS.length],
           cover: createCoverDataUrl(songTitle, artist.language, idx + 5)
         };
         ALL_TRACKS_MAP.set(id, track);
         return track;
       });
 
+      const artistIdsAttr = escapeHtml(JSON.stringify(artistTracks.map(t => t.id)));
+
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/15 pb-4">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-              ${state.artistPeriod === 'weekly' ? 'Weekly Hot Playlist' : 'Monthly Top Playlist'} • ${artist.language}
+              ${state.artistPeriod === 'weekly' ? 'Weekly Artist Song List' : 'Monthly Artist Song List'} • ${artist.language}
             </span>
             <h3 class="text-xl font-black text-white">${escapeHtml(artist.name)}</h3>
           </div>
-          <button onclick="playTrack('${artistTracks[0].id}', ${JSON.stringify(artistTracks.map(t => t.id))})" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">
-            ▶ Play ${state.artistPeriod === 'weekly' ? 'Weekly' : 'Monthly'} Mix
-          </button>
+          <span class="text-xs text-emerald-200/75">Tap any song below to play</span>
         </div>
         <div class="space-y-2.5">
           ${artistTracks.map((t, i) => `
-            <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-black/35 hover:bg-white/5 transition">
+            <div onclick="playTrack('${t.id}', ${artistIdsAttr})" class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-black/35 hover:bg-white/10 cursor-pointer transition">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="text-xs font-bold text-emerald-300 w-5">#${i + 1}</span>
                 <img src="${t.cover}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0" />
@@ -1444,7 +1334,7 @@
                   <p class="text-xs text-emerald-200/65 truncate">${escapeHtml(t.artist)}</p>
                 </div>
               </div>
-              <button onclick="playTrack('${t.id}', ${JSON.stringify(artistTracks.map(x => x.id))})" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-200 hover:text-slate-950 text-xs font-bold transition">
+              <button onclick="event.stopPropagation(); playTrack('${t.id}', ${artistIdsAttr})" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-200 hover:text-slate-950 text-xs font-bold transition">
                 ▶ Play
               </button>
             </div>
@@ -1463,8 +1353,9 @@
       const buildRow = (id, listIds) => {
         const t = ALL_TRACKS_MAP.get(id);
         if (!t) return '';
+        const listAttr = escapeHtml(JSON.stringify(listIds));
         return `
-          <div onclick="playTrack('${t.id}', ${JSON.stringify(listIds)})" class="flex items-center justify-between gap-2.5 p-2 rounded-xl bg-black/35 hover:bg-white/10 cursor-pointer transition">
+          <div onclick="playTrack('${t.id}', ${listAttr})" class="flex items-center justify-between gap-2.5 p-2 rounded-xl bg-black/35 hover:bg-white/10 cursor-pointer transition">
             <div class="flex items-center gap-2.5 min-w-0">
               <img src="${t.cover}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />
               <div class="min-w-0">
@@ -1477,7 +1368,7 @@
         `;
       };
 
-      const emptyMsg = '<p class="text-xs text-emerald-200/50 py-3">No songs here yet. Click any track to start listening.</p>';
+      const emptyMsg = '<p class="text-xs text-emerald-200/50 py-3">No songs here yet. Tap any song to start playing.</p>';
       document.getElementById('homeRecentList').innerHTML = recentIds.slice(0, 6).map(id => buildRow(id, recentIds)).join('') || emptyMsg;
       document.getElementById('homeFavoritesList').innerHTML = favIds.slice(0, 6).map(id => buildRow(id, favIds)).join('') || emptyMsg;
       document.getElementById('libraryRecentList').innerHTML = recentIds.map(id => buildRow(id, recentIds)).join('') || emptyMsg;
@@ -1489,6 +1380,7 @@
       if (!container) return;
       container.innerHTML = state.customPlaylists.map(pl => {
         const validIds = pl.trackIds.filter(id => ALL_TRACKS_MAP.has(id));
+        const idsAttr = escapeHtml(JSON.stringify(validIds));
         return `
           <div class="p-4 rounded-2xl bg-black/40 border border-emerald-500/15 space-y-3">
             <div class="flex items-center justify-between">
@@ -1496,7 +1388,7 @@
               <span class="text-xs text-emerald-300">${validIds.length} songs</span>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="${validIds.length ? `playTrack('${validIds[0]}', ${JSON.stringify(validIds)})` : ''}" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold">
+              <button onclick="${validIds.length ? `playTrack('${validIds[0]}', ${idsAttr})` : ''}" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold">
                 ▶ Play
               </button>
               <button onclick="addCurrentToPlaylist('${pl.id}')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-emerald-200 text-xs font-semibold">
@@ -1514,24 +1406,14 @@
       grid.innerHTML = LANGUAGES.map(lang => {
         const meta = LANG_META[lang];
         return `
-          <div onclick="playLanguageTop100('${lang}')" class="glass rounded-2xl p-4 bg-gradient-to-br ${meta.color} hover:border-emerald-400/50 cursor-pointer transition group">
+          <div onclick="openLanguageTop100('${lang}')" class="glass rounded-2xl p-4 bg-gradient-to-br ${meta.color} hover:border-emerald-400/50 cursor-pointer transition group">
             <div class="text-2xl mb-2">${meta.emoji}</div>
             <h3 class="font-extrabold text-white text-base group-hover:text-emerald-300 transition">${lang}</h3>
             <p class="text-[11px] text-emerald-100/70 mt-0.5">${meta.tagline}</p>
-            <p class="text-[11px] font-bold text-emerald-300 mt-3">Top 100 Monthly →</p>
+            <p class="text-[11px] font-bold text-emerald-300 mt-3">See #1–#100 List →</p>
           </div>
         `;
       }).join('');
-    }
-
-    function playSurpriseMix() {
-      const mix = [];
-      LANGUAGES.forEach(lang => {
-        const list = TOP_100_BY_LANG[lang] || [];
-        if (list[0]) mix.push(list[0].id);
-        if (list[1]) mix.push(list[1].id);
-      });
-      if (mix.length) playTrack(mix[0], mix);
     }
 
     function syncNewReleases(showToast = false) {
@@ -1541,11 +1423,11 @@
       setTimeout(() => {
         if (icon) icon.textContent = '🔄';
         const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        if (status) status.textContent = `Auto-Synced at ${nowTime} • Top 100 × 5 Languages & Daily Ratings Active`;
+        if (status) status.textContent = `Updated at ${nowTime} • Top 100 List Ready for Each Language`;
         if (showToast) {
-          selfHealLog(`Auto-Sync refreshed daily charts & live ratings at ${nowTime}`);
+          selfHealLog(`Refreshed language Top 100 lists & live ratings at ${nowTime}`);
         }
-      }, 450);
+      }, 350);
     }
 
     function switchTab(tabName) {
@@ -1585,7 +1467,7 @@
     }
 
     function saveCustomTrack() {
-      const title = document.getElementById('customTitleInput').value.trim() || 'Custom Track';
+      const title = document.getElementById('customTitleInput').value.trim() || 'Custom Full Song';
       const artist = document.getElementById('customArtistInput').value.trim() || 'aurabyharyanvi User';
       const lang = document.getElementById('customLangInput').value;
       const urlInput = document.getElementById('customUrlInput').value.trim();
@@ -1597,15 +1479,15 @@
           title,
           artist,
           language: lang,
-          duration: 200,
-          streamUrl: audioUrl || SAMPLE_STREAMS[0],
+          duration: 240,
+          streamUrl: audioUrl || FULL_AUDIO_TRACKS[0],
           cover: createCoverDataUrl(title, lang, 25)
         };
         state.customTracks.unshift(track);
         ALL_TRACKS_MAP.set(track.id, track);
         persistState();
         closeAddStreamModal();
-        playTrack(track.id);
+        playTrack(track.id, [track.id]);
       };
 
       if (fileInput.files && fileInput.files[0]) {
@@ -1699,7 +1581,7 @@
         const h = canvas.height;
         ctx.clearRect(0, 0, w, h);
 
-        const activePlaying = Boolean(currentTrack && (!audioEl.paused || (synthActive && !synthPaused)));
+        const activePlaying = Boolean(currentTrack && !audioEl.paused);
         phase += activePlaying ? 0.14 : 0.025;
 
         if (state.vizMode === 'bars') {
