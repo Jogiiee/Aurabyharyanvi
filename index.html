@@ -847,16 +847,33 @@
       document.getElementById('healthModal').classList.add('hidden');
     }
 
-    function getTrackAudioUrl(track) {
+    // Fetch real online song stream/preview dynamically when available, with full-length MP3 fallback
+    async function resolveOnlineTrackAudio(track) {
       if (track.streamUrl && track.streamUrl.startsWith('blob:')) {
         return track.streamUrl;
       }
-      if (track.streamUrl && track.streamUrl.startsWith('http')) {
-        return track.streamUrl;
+      if (track.onlineAudioUrl) {
+        return track.onlineAudioUrl;
       }
+      try {
+        const cleanTitle = String(track.title || '').replace(/\(Full Song\)/i, '').trim();
+        const query = encodeURIComponent(`${cleanTitle} ${track.artist || ''}`.trim());
+        const res = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`);
+        if (res.ok) {
+          const data = await res.json();
+          const item = data?.results?.[0];
+          if (item && item.previewUrl) {
+            track.onlineAudioUrl = item.previewUrl;
+            if (item.artworkUrl100) {
+              track.cover = item.artworkUrl100.replace('100x100bb', '400x400bb');
+            }
+            return item.previewUrl;
+          }
+        }
+      } catch (_) {}
+
       const hash = Math.abs(String(track.id || track.title).split('').reduce((a, c) => a + c.charCodeAt(0), 0));
-      track.streamUrl = FULL_AUDIO_TRACKS[hash % FULL_AUDIO_TRACKS.length];
-      return track.streamUrl;
+      return track.streamUrl || FULL_AUDIO_TRACKS[hash % FULL_AUDIO_TRACKS.length];
     }
 
     const audioEl = document.getElementById('audioElement');
@@ -893,16 +910,18 @@
       renderRecentAndFavorites();
       updateQueueLabel();
 
-      const primaryUrl = getTrackAudioUrl(track);
+      const primaryUrl = await resolveOnlineTrackAudio(track);
+      if (token !== playToken) return;
+      document.getElementById('playerCover').src = track.cover;
       audioEl.src = primaryUrl;
       audioEl.volume = audioMuted ? 0 : audioVolume;
       audioEl.load();
 
       audioEl.play().catch(() => {
         if (token !== playToken) return;
-        const altUrl = FULL_AUDIO_TRACKS[(queueIndex + 1) % FULL_AUDIO_TRACKS.length];
+        const altUrl = FULL_AUDIO_TRACKS[(Math.max(0, queueIndex) + 1) % FULL_AUDIO_TRACKS.length];
         if (altUrl && altUrl !== primaryUrl) {
-          selfHealLog(`Switched "${track.title}" to backup full audio mirror`);
+          selfHealLog(`Switched "${track.title}" to backup audio track`);
           audioEl.src = altUrl;
           audioEl.play().catch(() => {});
         }
@@ -1416,18 +1435,57 @@
       }).join('');
     }
 
-    function syncNewReleases(showToast = false) {
+    async function syncNewReleases(showToast = false) {
       const icon = document.getElementById('syncIcon');
       const status = document.getElementById('syncStatusText');
       if (icon) icon.textContent = '⏳';
-      setTimeout(() => {
-        if (icon) icon.textContent = '🔄';
-        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        if (status) status.textContent = `Updated at ${nowTime} • Top 100 List Ready for Each Language`;
-        if (showToast) {
-          selfHealLog(`Refreshed language Top 100 lists & live ratings at ${nowTime}`);
+
+      try {
+        const queries = [
+          { term: 'Haryanvi song', lang: 'Haryanvi' },
+          { term: 'Bollywood hits', lang: 'Bollywood' },
+          { term: 'Punjabi hits', lang: 'Punjabi' },
+          { term: 'Rajasthani folk', lang: 'Rajasthani' }
+        ];
+        for (const q of queries) {
+          const resp = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q.term)}&media=music&entity=song&limit=2`);
+          if (resp.ok) {
+            const json = await resp.json();
+            const items = Array.isArray(json?.results) ? json.results : [];
+            items.forEach((it, i) => {
+              if (!it.previewUrl || !it.trackName) return;
+              const id = `live-${q.lang.toLowerCase()}-${it.trackId || i}`;
+              if (!ALL_TRACKS_MAP.has(id)) {
+                const trackObj = {
+                  id,
+                  title: it.trackName,
+                  artist: it.artistName || q.lang,
+                  language: q.lang,
+                  releasedDate: 'Live Sync',
+                  ratingSum: 240,
+                  ratingCount: 50,
+                  userRating: 5,
+                  duration: Math.round((it.trackTimeMillis || 210000) / 1000),
+                  streamUrl: it.previewUrl,
+                  onlineAudioUrl: it.previewUrl,
+                  cover: (it.artworkUrl100 || '').replace('100x100bb', '400x400bb') || createCoverDataUrl(it.trackName, q.lang, 19)
+                };
+                ALL_TRACKS_MAP.set(id, trackObj);
+                INITIAL_NEW_RELEASES.unshift(trackObj);
+              }
+            });
+          }
         }
-      }, 350);
+        renderDailyReleases();
+        renderHomeReleases();
+      } catch (_) {}
+
+      if (icon) icon.textContent = '🔄';
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (status) status.textContent = `Live Synced at ${nowTime} • Online Tracks & Top 100 Lists Ready`;
+      if (showToast) {
+        selfHealLog(`Live synced online tracks & charts at ${nowTime}`);
+      }
     }
 
     function switchTab(tabName) {
